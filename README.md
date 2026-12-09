@@ -3,7 +3,7 @@
 [![CI Pipeline](https://github.com/Defused15/realworldapp-tests/actions/workflows/pipeline.yml/badge.svg)](https://github.com/Defused15/realworldapp-tests/actions/workflows/pipeline.yml)
 [![Nightly](https://github.com/Defused15/realworldapp-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/Defused15/realworldapp-tests/actions/workflows/nightly.yml)
 [![Staging Smoke](https://github.com/Defused15/realworldapp-tests/actions/workflows/staging-smoke.yml/badge.svg)](https://github.com/Defused15/realworldapp-tests/actions/workflows/staging-smoke.yml)
-![Node](https://img.shields.io/badge/node-22-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-26-339933?logo=node.js&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![License: ISC](https://img.shields.io/badge/license-ISC-blue)
 
