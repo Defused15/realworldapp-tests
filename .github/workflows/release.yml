@@ -27,7 +27,7 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false # semantic-release authenticates via GITHUB_TOKEN
       - uses: actions/setup-node@v7
-        with: {node-version: '22', cache: npm} # 22.x satisfies semantic-release's ^22.14
+        with: {node-version-file: .nvmrc, cache: npm}
       - run: npm ci
       - run: npx semantic-release
         env:
