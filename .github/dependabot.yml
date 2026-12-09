@@ -19,6 +19,9 @@ updates:
       - dependency-name: '@playwright/test'
       - dependency-name: playwright
       - dependency-name: playwright-core
+      # allure-playwright 3.12+ needs @playwright/test >=1.62; lift with the pin.
+      - dependency-name: allure-playwright
+        versions: ['>=3.12.0']
       # typescript-eslint does not support TS 7 yet ("typescript-eslint does not
       # support TS 7.0" breaks lint); bump both together once it does.
       - dependency-name: typescript
