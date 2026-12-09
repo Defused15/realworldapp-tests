@@ -4,7 +4,7 @@
 [![Nightly](https://github.com/Defused15/realworldapp-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/Defused15/realworldapp-tests/actions/workflows/nightly.yml)
 [![Staging Smoke](https://github.com/Defused15/realworldapp-tests/actions/workflows/staging-smoke.yml/badge.svg)](https://github.com/Defused15/realworldapp-tests/actions/workflows/staging-smoke.yml)
 ![Node](https://img.shields.io/badge/node-22-339933?logo=node.js&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-1.60-2EAD33?logo=playwright&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![License: ISC](https://img.shields.io/badge/license-ISC-blue)
 
 **A black-box, production-grade test suite for the [Cypress Real World App](https://github.com/cypress-io/cypress-realworld-app)** — a payment/transactions app. ~400 automated checks across **nine layers** (UI, API, DB-integrity, unit, mutation, performance, property/fuzz, chaos, security) wired into a **fail-fast gated CI pipeline**, with live Grafana dashboards, executive QA reporting, and a self-updating GitHub-issue bug tracker.

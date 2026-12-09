@@ -13,12 +13,6 @@ updates:
       npm-dependencies:
         patterns: ['*']
     ignore:
-      # Pinned on purpose (see 5e55ecd): Playwright >=1.61 breaks spec imports on
-      # Node 22.15, and playwright-core is held by an override. Bump all three by
-      # hand together with the override and the visual baselines.
-      - dependency-name: '@playwright/test'
-      - dependency-name: playwright
-      - dependency-name: playwright-core
       # typescript-eslint does not support TS 7 yet ("typescript-eslint does not
       # support TS 7.0" breaks lint); bump both together once it does.
       - dependency-name: typescript
