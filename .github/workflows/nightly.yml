@@ -20,7 +20,7 @@ jobs:
   full-suite:
     name: Full suite (incl. @visual + @a11y)
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # No GitHub `services: postgres` here — setup-app boots the app AND its
     # postgres (rwa_test on host 5433) via app.ci.yml. The DB env below must
     # point at THAT database (same as pipeline.yml's `db` gate), otherwise the
@@ -44,7 +44,7 @@ jobs:
   performance-heavy:
     name: Performance (stress + spike)
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Non-gating: stress/spike profiles saturate the single-instance demo app on a
     # 2-core runner (connection drops + p95 in seconds). That measures runner
     # capacity, not a regression we control — so it runs for visibility only and
@@ -66,7 +66,7 @@ jobs:
   chaos:
     name: Chaos / resilience (DB outage + latency)
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Non-gating for now: experiments document failure modes (fail-fast,
     # auto-recovery, latency amplification) rather than guard a regression we
     # own. Flip continue-on-error off to make resilience a hard nightly gate.

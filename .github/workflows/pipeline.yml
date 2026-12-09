@@ -29,7 +29,7 @@ jobs:
   # ── Always runs (no app) ───────────────────────────────────────────────────
   quality:
     name: Quality (lint · types · build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -48,7 +48,7 @@ jobs:
   security-sca:
     name: Security · SCA + secrets (no app)
     needs: quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with: {fetch-depth: 0} # gitleaks needs full history
@@ -73,7 +73,7 @@ jobs:
     name: Gate 1 · API contract
     needs: quality
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # postgres is booted by setup-app via app.ci.yml (app image + DB are one
     # compose stack), not as a GitHub Actions service.
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
@@ -86,7 +86,7 @@ jobs:
     name: Gate 2 · API tests
     needs: contract
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
     steps:
       - uses: actions/checkout@v6
@@ -106,7 +106,7 @@ jobs:
     name: Gate 3 · DB integrity
     needs: api
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       APP_IMAGE: '${{ vars.APP_IMAGE }}'
       DB_HOST: localhost
@@ -123,7 +123,7 @@ jobs:
     name: Gate 4 · UI tests (shard ${{ matrix.shard }}/2)
     needs: db
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Sharding: split the UI tests across parallel runners for faster feedback.
     strategy:
       fail-fast: false
@@ -148,7 +148,7 @@ jobs:
     name: Gate 5 · Performance (k6)
     needs: ui
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
     steps:
       - uses: actions/checkout@v6
@@ -162,7 +162,7 @@ jobs:
     name: Gate 6 · Security DAST (ZAP)
     needs: ui
     if: ${{ vars.APP_IMAGE != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
     steps:
       - uses: actions/checkout@v6
@@ -198,7 +198,7 @@ jobs:
     # Regression gate: known app bugs are excluded by operationId in
     # tests/scripts/schemathesis.sh, so this fails only on a NEW server error.
     if: ${{ vars.APP_IMAGE != '' && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
     steps:
       - uses: actions/checkout@v6
@@ -221,7 +221,7 @@ jobs:
     name: Flaky quarantine (non-gating)
     needs: db
     if: ${{ vars.APP_IMAGE != '' && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     env: {APP_IMAGE: '${{ vars.APP_IMAGE }}'}
     steps:
