@@ -332,8 +332,7 @@ test.describe('transaction API', () => {
         let beforeLikeCount = 0;
         for (const tx of txList) {
           const likes = tx['likes'] as
-            | Array<Record<string, unknown>>
-            | undefined;
+            Array<Record<string, unknown>> | undefined;
           const alreadyLiked =
             Array.isArray(likes) &&
             likes.some(l => l['userId'] === currentUserId);
@@ -377,8 +376,7 @@ test.describe('transaction API', () => {
         let targetTxId = '';
         for (const tx of txList) {
           const likes = tx['likes'] as
-            | Array<Record<string, unknown>>
-            | undefined;
+            Array<Record<string, unknown>> | undefined;
           const alreadyLiked =
             Array.isArray(likes) &&
             likes.some(l => l['userId'] === currentUserId);
